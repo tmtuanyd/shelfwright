@@ -15,7 +15,7 @@ function column(width: number, ...rows: [height: number, front?: Front, back?: "
 const library: Starter = {
   id: "library",
   name: "Reading wall",
-  use: "Books above, everything else below",
+  use: "Books and storage",
   design: fit({
     width: 2100,
     height: 1980,
@@ -33,7 +33,7 @@ const library: Starter = {
 const sideboard: Starter = {
   id: "sideboard",
   name: "Low sideboard",
-  use: "Under a window or a screen",
+  use: "Under a window",
   design: fit({
     width: 1800,
     height: 720,
@@ -51,7 +51,7 @@ const sideboard: Starter = {
 const records: Starter = {
   id: "records",
   name: "Record store",
-  use: "Every opening takes a 12-inch sleeve",
+  use: "Fits 12-inch sleeves",
   design: fit({
     width: 1480,
     height: 1330,
@@ -70,7 +70,7 @@ const records: Starter = {
 const hallway: Starter = {
   id: "hallway",
   name: "Hallway bench",
-  use: "Shoes below, a seat on top",
+  use: "A seat by the door",
   design: fit({
     width: 1200,
     height: 450,
@@ -84,7 +84,7 @@ const hallway: Starter = {
 const tower: Starter = {
   id: "tower",
   name: "Narrow tower",
-  use: "For the corner nothing else fits",
+  use: "For a tight corner",
   design: fit({
     width: 520,
     height: 2080,
@@ -98,7 +98,7 @@ const tower: Starter = {
 const playroom: Starter = {
   id: "playroom",
   name: "Playroom",
-  use: "Low, wide and hard to tip",
+  use: "Low and hard to tip",
   design: fit({
     width: 1720,
     height: 890,
