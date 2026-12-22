@@ -12,5 +12,5 @@ export function materialText(design: Design): string {
 /** One sentence for link previews and for people who cannot see the picture. */
 export function shareDescription(design: Design): string {
   const columns = design.columns.length;
-  return `Shelving unit in ${materialText(design).toLowerCase()}, ${sizeText(design)}, with ${columns} ${columns === 1 ? "column" : "columns"}.`;
+  return `Shelving unit in ${materialOf(design).noun}, ${sizeText(design)}, with ${columns} ${columns === 1 ? "column" : "columns"}.`;
 }

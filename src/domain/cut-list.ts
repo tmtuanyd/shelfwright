@@ -26,10 +26,28 @@ function stockName(design: Design, stock: Stock): string {
   }
 }
 
-/** Identical boards become one row, longest first within each kind of part. */
+/** The order a workshop reads: frame first, then what goes into it, then the base. */
+const READING_ORDER: Part["role"][] = [
+  "top",
+  "bottom",
+  "upright",
+  "shelf",
+  "back",
+  "door",
+  "drawer-front",
+  "drawer-side",
+  "drawer-end",
+  "drawer-bottom",
+  "plinth",
+];
+
+/** Identical boards become one row. Within a kind of part, the longest come first. */
 export function cutList(design: Design, unit: Unit): CutListRow[] {
   const rows = new Map<string, CutListRow>();
-  for (const part of unit.parts) {
+  const sorted = unit.parts.toSorted(
+    (a, b) => READING_ORDER.indexOf(a.role) - READING_ORDER.indexOf(b.role) || cutSize(b).length - cutSize(a).length,
+  );
+  for (const part of sorted) {
     const row = toRow(design, part);
     const key = [row.name, row.length, row.width, row.thickness, row.material].join("|");
     const same = rows.get(key);

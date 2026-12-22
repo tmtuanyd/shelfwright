@@ -5,8 +5,8 @@ import { GroundShade } from "./GroundShade";
 import type { Theme } from "@/ui/theme";
 
 const LOOK = {
-  day: { environment: 0.62, key: 2.5, keyColour: "#fff6ea", floorShadow: 0.24, wallShadow: 0.2, halo: 0.42 },
-  evening: { environment: 0.34, key: 2.1, keyColour: "#ffdcb0", floorShadow: 0.45, wallShadow: 0.42, halo: 0.75 },
+  day: { environment: 0.7, key: 2.5, keyColour: "#fff6ea", floorShadow: 0.24, wallShadow: 0.15, halo: 0.42 },
+  evening: { environment: 0.34, key: 2.1, keyColour: "#ffe7cb", floorShadow: 0.45, wallShadow: 0.42, halo: 0.75 },
 } as const;
 
 type StudioProps = { theme: Theme; /** Outside size of the unit, in metres. */ width: number; height: number; depth: number };

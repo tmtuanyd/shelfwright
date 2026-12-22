@@ -12,9 +12,9 @@ export function Starters() {
   const current = encodeDesign(useDesign());
   const { apply, select } = useConfigurator((state) => state);
   return (
-    <ul className="flex gap-1 overflow-x-auto lg:grid lg:overflow-visible">
+    <ul className="flex gap-1 overflow-x-auto xl:grid xl:overflow-visible">
       {STARTERS.map(({ id, name, use, design }) => (
-        <li key={id} className="shrink-0 lg:min-w-0">
+        <li key={id} className="shrink-0 xl:min-w-0">
           <button
             type="button"
             aria-pressed={encodeDesign(design) === current}
@@ -22,7 +22,7 @@ export function Starters() {
               select(null);
               apply(() => design);
             }}
-            className="group pressable flex w-full flex-col items-center gap-2 rounded-lg px-2.5 py-1.5 text-left hover:bg-ink/7 aria-pressed:bg-ink/10 lg:flex-row lg:gap-3.5"
+            className="group pressable flex w-full flex-col items-center gap-2 rounded-lg px-2.5 py-1.5 text-left hover:bg-ink/7 aria-pressed:bg-ink/10 xl:flex-row xl:gap-3.5"
           >
             <span className="grid h-11 w-13 shrink-0 place-items-end justify-center">
               <span style={{ height: `${(design.height / TALLEST) * 2.75}rem`, aspectRatio: `${design.width} / ${design.height}` }}>
@@ -31,7 +31,7 @@ export function Starters() {
             </span>
             <span>
               <span className="block text-sm font-medium whitespace-nowrap">{name}</span>
-              <span className="hidden text-xs leading-snug whitespace-nowrap text-ink-soft lg:block">{use}</span>
+              <span className="hidden text-xs leading-snug whitespace-nowrap text-ink-soft xl:block">{use}</span>
             </span>
           </button>
         </li>

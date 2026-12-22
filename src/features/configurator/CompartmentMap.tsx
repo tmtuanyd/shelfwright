@@ -33,8 +33,9 @@ export function CompartmentMap({ issues }: { issues: Issue[] }) {
     <div
       role="group"
       aria-label="Compartments, seen from the front"
-      className="mx-auto flex h-36 max-w-full gap-[3px] rounded-md bg-ink/75 p-[3px]"
-      style={{ aspectRatio: `${design.width} / ${design.height}` }}
+      className="mx-auto flex gap-[3px] rounded-md bg-ink/75 p-[3px]"
+      // As high as 9rem, or as wide as the column allows, in the proportions of the unit.
+      style={{ width: `min(100%, ${(9 * design.width) / design.height}rem)`, aspectRatio: `${design.width} / ${design.height}` }}
     >
       {design.columns.map((column, columnIndex) => (
         <div key={columnIndex} className="flex min-w-0 flex-col-reverse gap-[3px]" style={{ flex: column.width }}>

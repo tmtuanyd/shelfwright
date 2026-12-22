@@ -27,7 +27,7 @@ export function MadeOf() {
       <div>
         <h2 className="text-2xl font-semibold tracking-[-0.02em]">What the price is made of</h2>
         <p className="mt-3 max-w-[46ch] text-ink-soft">
-          Calculated from the boards on the right. The server works it out again when you order, so the page cannot get it wrong for you.
+          Worked out from the list of boards. When you order, the server calculates it again from the design and uses its own figure.
         </p>
         <PriceTable design={design} />
         <p className="mt-4 text-xs text-ink-soft">

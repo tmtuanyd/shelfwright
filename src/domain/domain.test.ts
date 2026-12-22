@@ -168,7 +168,7 @@ describe("moving boards", () => {
     const { design } = DEFAULT_STARTER;
     const move = moveBoard(design, { kind: "shelf", below: { column: 1, row: 0 } }, 900);
     expect(move.design.columns[1]?.compartments[0]?.height).toBe(boardTravel(design, { kind: "shelf", below: { column: 1, row: 0 } })?.range.max.mm);
-    expect(move.stoppedBy?.why).toContain("drawer");
+    expect(move.stoppedBy?.why).toContain("Drawers need at least 120 mm");
   });
 
   it("takes the space for a typed size from the neighbour only", () => {

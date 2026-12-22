@@ -25,7 +25,7 @@ export function GroundShade({ width, height, depth, strength }: GroundShadeProps
         <planeGeometry args={[width + 2 * REACH, depth + 2 * REACH]} />
         <primitive object={material.floor} attach="material" />
       </mesh>
-      <mesh position={[0, height / 2, -depth / 2 - 0.018]} onBeforeRender={() => setHalo(material.wall, width, height, strength * 0.4)}>
+      <mesh position={[0, height / 2, -depth / 2 - 0.018]} onBeforeRender={() => setHalo(material.wall, width, height, strength * 0.32)}>
         <planeGeometry args={[width + 2 * REACH, height + 2 * REACH]} />
         <primitive object={material.wall} attach="material" />
       </mesh>

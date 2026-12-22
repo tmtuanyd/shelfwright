@@ -85,15 +85,15 @@ export function columnWidthRange(design: Design, column: Column): Range {
   const fronts = new Set(column.compartments.map((compartment) => compartment.front));
   const min: Limit[] = [{ mm: LIMITS.clearWidth, why: `Compartments narrower than ${LIMITS.clearWidth} mm cannot be assembled.` }];
   const max: Limit[] = [
-    { mm: span, why: `A ${material.thickness} mm ${material.name.toLowerCase()} shelf sags under books beyond ${span} mm.` },
+    { mm: span, why: `A ${material.thickness} mm ${material.noun} shelf sags under books beyond ${span} mm.` },
   ];
   if (fronts.has("door")) {
-    min.push({ mm: FRONT_LIMITS.door.minWidth, why: `A door needs at least ${FRONT_LIMITS.door.minWidth} mm of width.` });
+    min.push({ mm: FRONT_LIMITS.door.minWidth, why: `Doors need at least ${FRONT_LIMITS.door.minWidth} mm of width.` });
   }
   if (fronts.has("drawer")) {
     const { minWidth, maxWidth } = FRONT_LIMITS.drawer;
-    min.push({ mm: minWidth, why: `A drawer needs at least ${minWidth} mm of width.` });
-    max.push({ mm: maxWidth, why: `A drawer wider than ${maxWidth} mm jams on its runners.` });
+    min.push({ mm: minWidth, why: `Drawers need at least ${minWidth} mm of width.` });
+    max.push({ mm: maxWidth, why: `Drawers wider than ${maxWidth} mm jam on their runners.` });
   }
   return { min: tightestMin(min), max: tightestMax(max) };
 }
@@ -104,9 +104,10 @@ export function compartmentHeightRange(design: Design, front: Front): Range {
   const max: Limit[] = [{ mm: clearHeightTotal(design, 1), why: "That is the full height of the unit." }];
   if (front !== "open") {
     const { minHeight, maxHeight } = FRONT_LIMITS[front];
-    const reason = front === "door" ? "A taller door warps." : "A deeper drawer gets too heavy to pull.";
-    min.push({ mm: minHeight, why: `A ${front} must be at least ${minHeight} mm high.` });
-    max.push({ mm: maxHeight, why: `A ${front} can be ${maxHeight} mm high at most. ${reason}` });
+    const names = front === "door" ? "Doors" : "Drawers";
+    const problem = front === "door" ? "warp over the years" : "get too heavy to pull";
+    min.push({ mm: minHeight, why: `${names} need at least ${minHeight} mm of height.` });
+    max.push({ mm: maxHeight, why: `${names} higher than ${maxHeight} mm ${problem}.` });
   }
   return { min: tightestMin(min), max: tightestMax(max) };
 }

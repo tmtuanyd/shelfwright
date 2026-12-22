@@ -49,7 +49,7 @@ export function Stage() {
       {shows3D && (
         <SceneBoundary onError={() => setScene("failed")}>
           {/* Wider than its column and faded at the edges, so floor and shadows run on into the page. */}
-          <div className={`stage-canvas absolute inset-0 transition-opacity duration-500 lg:-inset-x-24 ${scene === "ready" ? "opacity-100" : "opacity-0"}`}>
+          <div className={`stage-canvas absolute inset-0 transition-opacity duration-500 xl:-inset-x-24 ${scene === "ready" ? "opacity-100" : "opacity-0"}`}>
             <div role="group" aria-label="3D view of the shelving. Drag sideways to turn it, click a compartment to change it." className="absolute inset-0">
               <Scene
                 design={design}
@@ -78,25 +78,28 @@ export function Stage() {
           {scene !== "loading" && <QuietButton onClick={() => setScene("loading")}>Start 3D again</QuietButton>}
         </div>
       )}
-      {shows3D && (
-        <div className="absolute right-2 bottom-2 z-30 flex lg:top-2 lg:bottom-auto">
-          <IconButton label="Zoom out" disabled={zoom <= ZOOM.min} onClick={() => setZoom((now) => Math.max(ZOOM.min, now / ZOOM.step))}>
-            <MinusIcon />
-          </IconButton>
-          <IconButton label="Zoom in" disabled={zoom >= ZOOM.max} onClick={() => setZoom((now) => Math.min(ZOOM.max, now * ZOOM.step))}>
-            <PlusIcon />
-          </IconButton>
-          <IconButton
-            label="Reset the view"
-            onClick={() => {
-              setZoom(1);
-              setResetKey((key) => key + 1);
-            }}
-          >
-            <FrontViewIcon />
-          </IconButton>
-        </div>
-      )}
+      <div className="absolute inset-x-2 bottom-2 z-30 flex justify-between xl:top-2 xl:bottom-auto">
+        <UndoRedo />
+        {shows3D && (
+          <div className="flex">
+            <IconButton label="Zoom out" disabled={zoom <= ZOOM.min} onClick={() => setZoom((now) => Math.max(ZOOM.min, now / ZOOM.step))}>
+              <MinusIcon />
+            </IconButton>
+            <IconButton label="Zoom in" disabled={zoom >= ZOOM.max} onClick={() => setZoom((now) => Math.min(ZOOM.max, now * ZOOM.step))}>
+              <PlusIcon />
+            </IconButton>
+            <IconButton
+              label="Reset the view"
+              onClick={() => {
+                setZoom(1);
+                setResetKey((key) => key + 1);
+              }}
+            >
+              <FrontViewIcon />
+            </IconButton>
+          </div>
+        )}
+      </div>
     </div>
   );
 }
@@ -111,20 +114,28 @@ const VIEW_BUTTONS: { part: keyof View; off: string; on: string }[] = [
   { part: "objects", off: "Show objects", on: "Hide objects" },
 ];
 
-export function StageTools() {
-  const { undo, redo, toggleView, view } = useConfigurator((state) => state);
+function UndoRedo() {
+  const { undo, redo } = useConfigurator((state) => state);
   const canUndo = useConfigurator((state) => state.history.past.length > 0);
   const canRedo = useConfigurator((state) => state.history.future.length > 0);
   return (
-    <div className="flex flex-wrap items-center gap-1">
+    <div className="flex">
       <IconButton label="Undo" disabled={!canUndo} onClick={undo}>
         <UndoIcon />
       </IconButton>
       <IconButton label="Redo" disabled={!canRedo} onClick={redo}>
         <RedoIcon />
       </IconButton>
+    </div>
+  );
+}
+
+export function ViewSwitches() {
+  const { toggleView, view } = useConfigurator((state) => state);
+  return (
+    <div className="flex justify-center gap-1">
       {VIEW_BUTTONS.map(({ part, off, on }) => (
-        <button key={part} type="button" className="pressable min-h-10 rounded-lg px-2.5 text-sm font-medium whitespace-nowrap hover:bg-ink/10" onClick={() => toggleView(part)}>
+        <button key={part} type="button" className="pressable min-h-10 rounded-lg px-3 text-sm font-medium whitespace-nowrap hover:bg-ink/10" onClick={() => toggleView(part)}>
           {view[part] ? on : off}
         </button>
       ))}

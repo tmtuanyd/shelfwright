@@ -10,6 +10,8 @@ export type MaterialId = "birch" | "oak" | "walnut" | "mdf";
 
 export type Material = {
   name: string;
+  /** The name inside a sentence. */
+  noun: string;
   summary: string;
   thickness: number;
   /** Bending stiffness (modulus of elasticity) in gigapascals. Typical published value. */
@@ -24,6 +26,7 @@ export type Material = {
 export const MATERIALS: Record<MaterialId, Material> = {
   birch: {
     name: "Birch plywood",
+    noun: "birch plywood",
     summary: "Pale and calm, with its layers left visible on every edge.",
     thickness: 18,
     stiffnessGPa: 8.5,
@@ -34,6 +37,7 @@ export const MATERIALS: Record<MaterialId, Material> = {
   },
   oak: {
     name: "Solid oak",
+    noun: "solid oak",
     summary: "The stiffest board we cut, so it takes the longest shelves.",
     thickness: 20,
     stiffnessGPa: 11,
@@ -44,6 +48,7 @@ export const MATERIALS: Record<MaterialId, Material> = {
   },
   walnut: {
     name: "Solid walnut",
+    noun: "solid walnut",
     summary: "Dark, warm and strongly figured.",
     thickness: 20,
     stiffnessGPa: 10.5,
@@ -54,6 +59,7 @@ export const MATERIALS: Record<MaterialId, Material> = {
   },
   mdf: {
     name: "Painted MDF",
+    noun: "painted MDF",
     summary: "Flat colour with no grain. It bends sooner, so shelves stay short.",
     thickness: 19,
     stiffnessGPa: 3,
@@ -82,7 +88,7 @@ export const FINISHES = {
   "oak-natural": { material: "oak", name: "Natural oil", colour: "#c39a66", stain: "#ffffff", roughness: 0.58, centsPerM2: 1_600 },
   "oak-smoked": { material: "oak", name: "Smoked", colour: "#7d5a3a", stain: "#a3907f", roughness: 0.55, centsPerM2: 2_100 },
   "oak-black": { material: "oak", name: "Blackened", colour: "#35302d", stain: "#453f3d", roughness: 0.5, centsPerM2: 2_300 },
-  "walnut-oiled": { material: "walnut", name: "Oiled", colour: "#75492d", stain: "#ffffff", roughness: 0.52, centsPerM2: 1_800 },
+  "walnut-oiled": { material: "walnut", name: "Oiled", colour: "#735440", stain: "#ffffff", roughness: 0.52, centsPerM2: 1_800 },
   "mdf-chalk": { material: "mdf", name: "Chalk", colour: "#ece9e2", stain: "#ffffff", roughness: 0.55, centsPerM2: 2_400 },
   "mdf-sage": { material: "mdf", name: "Sage", colour: "#93a18a", stain: "#ffffff", roughness: 0.55, centsPerM2: 2_400 },
   "mdf-ochre": { material: "mdf", name: "Ochre", colour: "#cf962f", stain: "#ffffff", roughness: 0.55, centsPerM2: 2_400 },

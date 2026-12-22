@@ -7,6 +7,7 @@ import { frontProblem } from "@/domain/rules";
 import { IconButton, QuietButton, Segmented, Toggle } from "@/ui/buttons";
 import { CloseIcon } from "@/ui/icons";
 import { MeasureField } from "./MeasureField";
+import { ViewSwitches } from "./Stage";
 import { useConfigurator, useDesign, useSelection } from "./store";
 
 const FRONTS: { value: Front; label: string }[] = [
@@ -15,9 +16,10 @@ const FRONTS: { value: Front; label: string }[] = [
   { value: "drawer", label: "Drawer" },
 ];
 
-export function CompartmentBar() {
+/** Under the stage: what can be done with the selection, or how to look at the unit. */
+export function Dock() {
   const selection = useSelection();
-  return selection ? <Editor selection={selection} /> : null;
+  return selection ? <Editor selection={selection} /> : <ViewSwitches />;
 }
 
 /** Everything that can be done to the selected compartment, close to where it was clicked. */
@@ -34,8 +36,8 @@ function Editor({ selection }: { selection: CompartmentRef }) {
   const problem = choices.find((choice) => choice.problem && choice.value !== compartment.front)?.problem;
 
   return (
-    <section aria-label="Selected compartment" className="rounded-xl bg-paper p-3 shadow-[0_12px_32px_-12px_#231f2966] sm:p-4">
-      <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5">
+    <section aria-label="Selected compartment" className="relative rounded-xl bg-paper p-3 shadow-[0_12px_32px_-12px_#231f2966] xl:py-3">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2.5">
         <Segmented name="front" legend="Front" value={compartment.front} choices={choices} onChange={(front) => apply((d) => setFront(d, selection, front))} />
         <Toggle label="Back" checked={compartment.back} onChange={() => apply((d) => setBack(d, selection, !compartment.back))} />
         <MeasureField
@@ -56,11 +58,12 @@ function Editor({ selection }: { selection: CompartmentRef }) {
             commit();
           }}
         />
+        {problem && <p className="max-w-[17rem] flex-1 basis-32 text-xs leading-snug text-ink-soft">{problem}</p>}
         <IconButton label="Close compartment" className="ml-auto max-sm:absolute max-sm:top-2 max-sm:right-2" onClick={() => select(null)}>
           <CloseIcon />
         </IconButton>
       </div>
-      <div className="mt-3 flex flex-wrap gap-2">
+      <div className="mt-2.5 flex flex-wrap gap-2">
         <QuietButton disabled={!canAddShelf(design, selection)} onClick={() => apply((d) => addShelf(d, selection))}>
           Add shelf
         </QuietButton>
@@ -77,7 +80,6 @@ function Editor({ selection }: { selection: CompartmentRef }) {
           Repeat across
         </QuietButton>
       </div>
-      {problem && <p className="mt-2.5 text-xs text-ink-soft">{problem}</p>}
     </section>
   );
 }

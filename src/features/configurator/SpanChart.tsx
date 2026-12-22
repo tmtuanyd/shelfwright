@@ -25,7 +25,7 @@ export function SpanChart() {
                 {material.name}
                 <span className="figures ml-2 text-xs font-normal text-ink-soft sm:ml-0 sm:block">{material.thickness} mm thick</span>
               </dt>
-              <dd className="flex items-end gap-3">
+              <dd className="flex items-center gap-3">
                 <svg viewBox="0 0 1000 36" preserveAspectRatio="none" className="h-9" style={{ width: `${(span / LONGEST) * 82}%` }} aria-hidden>
                   <path d="M0 4 Q500 22 1000 4 V15 Q500 33 0 15 Z" fill={FINISHES[SAMPLE[id]].colour} />
                 </svg>

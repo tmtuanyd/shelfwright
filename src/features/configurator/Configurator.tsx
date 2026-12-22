@@ -12,11 +12,11 @@ import { primaryButton } from "@/ui/buttons";
 import { formatMoney } from "@/ui/format";
 import { CheckIcon, LinkIcon } from "@/ui/icons";
 import { SiteHeader } from "@/ui/SiteHeader";
-import { CompartmentBar } from "./CompartmentBar";
+import { Dock } from "./Dock";
 import { Inspector } from "./Inspector";
 import { Issues } from "./Issues";
 import { MadeOf } from "./MadeOf";
-import { Stage, StageTools } from "./Stage";
+import { Stage } from "./Stage";
 import { Starters } from "./Starters";
 import { ConfiguratorProvider, useConfigurator, useDesign } from "./store";
 import { useAddressSync, useUndoKeys } from "./use-page-sync";
@@ -40,33 +40,35 @@ function Page() {
         <ShareButton />
       </SiteHeader>
       <main>
-        <div className="lg:grid lg:h-[calc(100svh-4rem)] lg:min-h-[44rem] lg:grid-cols-[15.5rem_minmax(0,1fr)_22rem]">
-          <div className="px-4 lg:flex lg:flex-col lg:justify-between lg:pt-6 lg:pb-5 lg:pl-6 lg:pr-0">
+        <div className="xl:grid xl:h-[calc(100svh-4rem)] xl:min-h-[44rem] xl:grid-cols-[15.5rem_minmax(0,1fr)_22rem]">
+          {/* The canvas reaches under both side columns, so they have to sit above it to take clicks. */}
+          <div className="px-4 xl:relative xl:z-40 xl:flex xl:flex-col xl:justify-between xl:pt-6 xl:pb-5 xl:pl-6 xl:pr-0">
             <div>
-              <h1 className="text-2xl font-semibold tracking-[-0.025em] lg:text-3xl">Shelving, cut to the millimetre</h1>
-              <p className="mt-2 max-w-[36ch] text-ink-soft lg:mt-4">Drag the uprights and shelves, or start from one of these.</p>
+              <h1 className="text-2xl font-semibold tracking-[-0.025em] xl:text-3xl">Shelving, cut to the millimetre</h1>
+              <p className="mt-2 max-w-[36ch] text-ink-soft xl:mt-4">Drag the uprights and shelves, or start from one of these.</p>
             </div>
-            <div className="hidden lg:block">
+            <div className="hidden xl:block">
               <Starters />
             </div>
           </div>
-          <div className="relative lg:flex lg:min-h-0 lg:flex-col">
-            <div className="relative h-[54svh] min-h-80 lg:h-auto lg:flex-1">
+          <div className="contents xl:relative xl:flex xl:min-h-0 xl:flex-col">
+            {/* On a phone the shelving stays in view while the controls scroll past below it. */}
+            <div className="sticky top-0 z-30 mt-2 h-[44svh] min-h-72 bg-wall xl:relative xl:mt-0 xl:h-auto xl:flex-1 xl:bg-transparent">
               <Notice />
               <Stage />
             </div>
-            <div className="relative z-30 px-4 lg:px-6 lg:pb-4">
-              <CompartmentBar />
-              <div className="mt-1 flex justify-center">
-                <StageTools />
+            {/* The dock keeps its height, so choosing a compartment never moves the shelving. */}
+            <div className="relative mt-2 px-4 xl:z-30 xl:mt-0 xl:h-32 xl:px-6">
+              <div className="xl:absolute xl:inset-x-6 xl:bottom-4">
+                <Dock />
               </div>
             </div>
           </div>
-          <div className="mt-4 px-2 lg:hidden">
+          <div className="mt-4 px-2 xl:hidden">
             <Starters />
           </div>
-          <div className="mt-10 px-4 lg:mt-0 lg:flex lg:min-h-0 lg:flex-col lg:px-0">
-            <div className="lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:px-6 lg:pt-6 lg:pb-8 lg:[scrollbar-width:thin]">
+          <div className="mt-10 px-4 xl:relative xl:z-40 xl:mt-0 xl:flex xl:min-h-0 xl:flex-col xl:px-0">
+            <div className="xl:min-h-0 xl:flex-1 xl:overflow-y-auto xl:px-6 xl:pt-6 xl:pb-8 xl:[scrollbar-width:thin]">
               <Inspector issues={issues} />
             </div>
             <Purchase design={design} issues={issues} />
@@ -88,7 +90,7 @@ function stretchFor(width: number): number {
 function Notice() {
   const notice = useConfigurator((state) => state.notice);
   return (
-    <div role="status" className="pointer-events-none absolute inset-x-4 top-2 z-30 flex justify-center lg:top-14">
+    <div role="status" className="pointer-events-none absolute inset-x-4 top-2 z-30 flex justify-center xl:top-3">
       {notice && <p className="max-w-md rounded-lg bg-mark px-3.5 py-2 text-center text-sm font-medium text-on-mark">{notice}</p>}
     </div>
   );
@@ -104,14 +106,14 @@ function Purchase({ design, issues }: { design: Design; issues: Issue[] }) {
   const isBlocked = issues.some((issue) => issue.severity === "blocker");
 
   return (
-    <div className="mt-10 grid gap-4 lg:mt-0 lg:border-t lg:border-line lg:px-6 lg:pt-4 lg:pb-5">
+    <div className="mt-10 grid gap-4 xl:mt-0 xl:border-t xl:border-line xl:px-6 xl:pt-4 xl:pb-5">
       <Issues issues={issues} />
-      <div className="fixed inset-x-0 bottom-0 z-40 flex items-center gap-4 border-t border-line bg-wall px-4 py-3 lg:static lg:grid lg:border-0 lg:bg-transparent lg:p-0">
-        <div className="mr-auto flex flex-col lg:mr-0 lg:flex-row lg:items-baseline lg:justify-between">
-          <output className="figures text-xl font-semibold lg:text-2xl" aria-label="Price">
+      <div className="fixed inset-x-0 bottom-0 z-40 flex items-center gap-4 border-t border-line bg-wall px-4 py-3 xl:static xl:grid xl:border-0 xl:bg-transparent xl:p-0">
+        <div className="mr-auto flex flex-col xl:mr-0 xl:flex-row xl:items-baseline xl:justify-between">
+          <output className="figures text-xl font-semibold xl:text-2xl" aria-label="Price">
             {formatMoney(price.totalCents)}
           </output>
-          <a href="#made-of" className="text-xs text-ink-soft underline underline-offset-4 hover:text-ink lg:text-sm">
+          <a href="#made-of" className="text-xs text-ink-soft underline underline-offset-4 hover:text-ink xl:text-sm">
             See the breakdown
           </a>
         </div>

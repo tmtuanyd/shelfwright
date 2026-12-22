@@ -15,7 +15,7 @@ type CameraRigProps = {
 
 const START_TURN = -0.42;
 const START_TILT = 1.42;
-const MARGIN = { height: 1.2, width: 1.34 };
+const MARGIN = { height: 1.26, width: 1.34 };
 
 /**
  * Keeps the whole unit framed when its size, the window or the zoom changes, without touching

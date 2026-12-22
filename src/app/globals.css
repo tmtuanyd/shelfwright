@@ -246,7 +246,7 @@
   .stage-canvas {
     mask-image:
       linear-gradient(to right, transparent, #000 14%, #000 86%, transparent),
-      linear-gradient(to bottom, transparent, #000 9%, #000 88%, transparent);
+      linear-gradient(to bottom, transparent, #000 7%, #000 95%, transparent);
     mask-composite: intersect;
   }
 

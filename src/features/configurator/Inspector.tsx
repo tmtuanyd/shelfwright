@@ -18,8 +18,8 @@ const BASE_IDS = Object.keys(BASES) as BaseId[];
 
 export function Inspector({ issues }: { issues: Issue[] }) {
   return (
-    <div className="grid gap-9">
-      <section aria-labelledby="size-title" className="grid gap-3">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-9">
+      <section aria-labelledby="size-title" className="grid grid-cols-[minmax(0,1fr)] gap-3">
         <h2 id="size-title" className="text-lg font-semibold">
           Size
         </h2>
@@ -40,7 +40,7 @@ function Layout({ issues }: { issues: Issue[] }) {
   const count = design.columns.length;
   const hasAllBacks = design.columns.every((column) => column.compartments.every((compartment) => compartment.back));
   return (
-    <section aria-labelledby="layout-title" className="grid gap-3">
+    <section aria-labelledby="layout-title" className="grid grid-cols-[minmax(0,1fr)] gap-3">
       <div className="flex items-center justify-between">
         <h2 id="layout-title" className="text-lg font-semibold">
           Layout
@@ -87,7 +87,7 @@ function Material() {
   };
 
   return (
-    <section aria-labelledby="material-title" className="grid gap-3">
+    <section aria-labelledby="material-title" className="grid grid-cols-[minmax(0,1fr)] gap-3">
       <h2 id="material-title" className="text-lg font-semibold">
         Material
       </h2>
@@ -129,7 +129,7 @@ function Base() {
   const design = useDesign();
   const apply = useConfigurator((state) => state.apply);
   return (
-    <section aria-labelledby="base-title" className="grid gap-3">
+    <section aria-labelledby="base-title" className="grid grid-cols-[minmax(0,1fr)] gap-3">
       <h2 id="base-title" className="text-lg font-semibold">
         Base
       </h2>

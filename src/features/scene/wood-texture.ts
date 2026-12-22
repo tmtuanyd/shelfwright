@@ -36,12 +36,12 @@ const LOOKS: Record<WoodSpecies, Look> = {
     staves: 6,
   },
   walnut: {
-    light: [148, 101, 68],
-    dark: [78, 47, 29],
-    rings: 30,
-    wander: 14,
-    contrast: { ring: 0.55, fibre: 0.24, pore: 0.18 },
-    staves: 5,
+    light: [152, 116, 88],
+    dark: [82, 57, 42],
+    rings: 44,
+    wander: 11,
+    contrast: { ring: 0.36, fibre: 0.34, pore: 0.22 },
+    staves: 6,
   },
 };
 
