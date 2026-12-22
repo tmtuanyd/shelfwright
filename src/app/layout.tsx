@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { readEnv } from "@/server/env";
 import { themeScript } from "@/ui/theme-script";
 import "./globals.css";
 
@@ -10,7 +11,11 @@ const archivo = localFont({
   declarations: [{ prop: "font-stretch", value: "62% 125%" }],
 });
 
+const { SITE_URL } = readEnv();
+
 export const metadata: Metadata = {
+  // Preview images need a full address. Without this, Next.js uses the address Vercel gives the project.
+  metadataBase: SITE_URL ? new URL(SITE_URL) : undefined,
   title: { default: "Shelfwright: made-to-measure shelving", template: "%s | Shelfwright" },
   description: "Design shelving to the millimetre in 3D, see what it costs and why, and get the cut list.",
 };

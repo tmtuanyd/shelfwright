@@ -8,7 +8,7 @@ import { buildUnit } from "@/domain/parts";
 import type { Theme } from "@/ui/theme";
 import { CameraRig } from "./CameraRig";
 import { useBoardMaterials } from "./materials";
-import { Objects } from "./Objects";
+import { Objects, roomOnTop } from "./Objects";
 import { Openings } from "./Openings";
 import type { Overlay } from "./overlay";
 import { OverlayProjection } from "./OverlayProjection";
@@ -59,10 +59,12 @@ function SceneContent({ design, selection, view, theme, zoom, resetKey, layerRef
 
   const [width, height, depth] = [design.width * MM, design.height * MM, design.depth * MM];
   const spread = takenApart ? 1.24 : 1;
+  // Kept free even when the objects are hidden, so hiding them does not move the camera.
+  const framedHeight = height * spread + roomOnTop(design) * MM;
   return (
     <>
       <Studio theme={theme} width={width} height={height} depth={depth} />
-      <CameraRig width={width * spread} height={height * spread} depth={depth * (takenApart ? 2.2 : 1)} zoom={zoom} resetKey={resetKey} />
+      <CameraRig width={width * spread} height={framedHeight} depth={depth * (takenApart ? 2.2 : 1)} zoom={zoom} resetKey={resetKey} />
       <UnitModel unit={unit} width={design.width} depth={design.depth} materials={materials} target={target} progressRef={progressRef} reducedMotion={reducedMotion} />
       <group position={[-width / 2, 0, -depth / 2]}>
         <Openings openings={unit.openings} selection={takenApart ? null : selection} progressRef={progressRef} onSelect={on.onSelect} />

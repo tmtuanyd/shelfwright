@@ -6,6 +6,9 @@ import { MAX_CODE_LENGTH } from "@/domain/code";
  * responses with them, and /api/openapi.json is generated from them.
  */
 
+// Zod speeds itself up with generated code, which the content security policy rightly forbids.
+z.config({ jitless: true });
+
 export const cartItemSchema = z.object({
   design: z.string().min(1).max(MAX_CODE_LENGTH).describe("Design code, as it appears in a share link"),
   quantity: z.int().min(1).max(20),

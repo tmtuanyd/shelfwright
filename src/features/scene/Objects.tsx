@@ -10,6 +10,14 @@ type Pot = { x: number; y: number; z: number; scale: number; colour: string };
 const COVERS = ["#e8e2d6", "#2f3a4a", "#b9563c", "#d9a441", "#7f8f7a", "#c9bfae", "#4a3f45", "#8fa3ad", "#efe9df", "#6d2f2a"];
 const GLAZES = ["#efeae1", "#59656b", "#c8a98a"];
 
+const POT_HEIGHT = 246;
+const TOP_POT_SCALE = 1.05;
+
+/** Room in millimetres above the unit: a pot stands on units low enough to look down on. */
+export function roomOnTop(design: Design): number {
+  return design.height < 1000 ? POT_HEIGHT * TOP_POT_SCALE : 0;
+}
+
 /** Books and pots for scale. They are not part of the unit, its price or the exported model. */
 export function Objects({ design, openings }: { design: Design; openings: Opening[] }) {
   const { books, pots } = useMemo(() => furnish(design, openings), [design, openings]);
@@ -75,8 +83,9 @@ function furnish(design: Design, openings: Opening[]): { books: Book[]; pots: Po
       pots.push({ x: left + size.x * (0.3 + random() * 0.4), y: floor, z: design.depth * 0.5, scale, colour: GLAZES[Math.floor(random() * GLAZES.length)] ?? "#efeae1" });
     }
   }
-  const isLow = design.height < 1000;
-  if (isLow) pots.push({ x: design.width * 0.8, y: design.height, z: design.depth * 0.5, scale: 1.05, colour: "#59656b" });
+  if (roomOnTop(design) > 0) {
+    pots.push({ x: design.width * 0.8, y: design.height, z: design.depth * 0.5, scale: TOP_POT_SCALE, colour: "#59656b" });
+  }
   return { books, pots };
 }
 
@@ -116,7 +125,7 @@ function potGeometry(): LatheGeometry {
     [0.052, 0.175],
     [0.036, 0.2],
     [0.037, 0.232],
-    [0.045, 0.246],
+    [0.045, POT_HEIGHT * MM],
   ].map(([x = 0, y = 0]) => new Vector2(x, y));
   const smooth = new SplineCurve(profile).getPoints(36);
   return new LatheGeometry([new Vector2(0, 0), ...smooth, new Vector2(0.034, 0.236), new Vector2(0.03, 0.2)], 56);

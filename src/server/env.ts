@@ -6,7 +6,7 @@ const envSchema = z.object({
   DATABASE_URL: z.url({ protocol: /^postgres(ql)?$/ }).optional(),
   STRIPE_SECRET_KEY: z.string().optional(),
   STRIPE_WEBHOOK_SECRET: z.string().startsWith("whsec_").optional(),
-  SITE_URL: z.url().optional(),
+  SITE_URL: z.url().transform((url) => new URL(url).origin).optional(),
 });
 
 export type Env = z.infer<typeof envSchema>;
