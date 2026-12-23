@@ -107,13 +107,22 @@ function Purchase({ design, issues }: { design: Design; issues: Issue[] }) {
 
   return (
     <div className="mt-10 grid gap-4 xl:mt-0 xl:border-t xl:border-line xl:px-6 xl:pt-4 xl:pb-5">
-      <Issues issues={issues} />
+      {/* Below the shelving, which stays at the top of a phone screen. */}
+      <div id="problems" className="scroll-mt-[calc(max(44svh,18rem)+1rem)]">
+        <Issues issues={issues} />
+      </div>
       <div className="fixed inset-x-0 bottom-0 z-40 flex items-center gap-4 border-t border-line bg-wall px-4 py-3 xl:static xl:grid xl:border-0 xl:bg-transparent xl:p-0">
         <div className="mr-auto flex flex-col xl:mr-0 xl:flex-row xl:items-baseline xl:justify-between">
           <output className="figures text-xl font-semibold xl:text-2xl" aria-label="Price">
             {formatMoney(price.totalCents)}
           </output>
-          <a href="#made-of" className="text-xs text-ink-soft underline underline-offset-4 hover:text-ink xl:text-sm">
+          {/* On a phone the reason for a disabled button is further down the page. */}
+          {isBlocked && (
+            <a href="#problems" className="text-xs font-semibold text-alert underline underline-offset-4 xl:hidden">
+              See what is wrong
+            </a>
+          )}
+          <a href="#made-of" className={`text-xs text-ink-soft underline underline-offset-4 hover:text-ink xl:text-sm ${isBlocked ? "max-xl:hidden" : ""}`}>
             See the breakdown
           </a>
         </div>

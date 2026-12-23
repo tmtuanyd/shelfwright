@@ -105,10 +105,12 @@ test("moves an upright by keyboard, and Escape drops a drag", async ({ page }) =
   await expect(grip).toHaveAttribute("aria-valuenow", String(start + 9));
 });
 
-test("blocks a shelf that would sag and repairs it", async ({ page }) => {
+test("blocks a shelf that would sag and repairs it", async ({ page, isMobile }) => {
   await openDesigner(page, "/d/1.1600.600.300.floor.mdf-chalk.1562-562O");
   await expect(page.getByText("Column 1 is too wide at 1562 mm")).toBeVisible();
   await expect(page.getByRole("button", { name: "Fix the design first" })).toBeDisabled();
+  if (isMobile) await page.getByRole("link", { name: "See what is wrong" }).click();
+  await expect(page.getByRole("button", { name: "Split it into 3" })).toBeInViewport();
   await page.getByRole("button", { name: "Split it into 3" }).click();
   await expect(page.getByRole("button", { name: "Add to cart" })).toBeEnabled();
 });
