@@ -16,7 +16,8 @@ The work, cut into pieces that can be checked on their own. "Done" means every c
 | FE-8 Share links | A design needs no account | Reload and link give the same design; version 1 links stay readable | `domain.test.ts`, `e2e/shop.spec.ts` | Done |
 | FE-9 Cut list and GLB | The result is useful outside the page | CSV lists every board; GLB passes the Khronos validator | Unit and browser tests; validator run on three designs | Done |
 | FE-10 Themes and small screens | Works in daylight and evening, 390 px and up | Lighthouse accessibility 100 on the front page | Lighthouse, screenshots at 1440 and 390 px | Done |
-| FE-11 Other browsers | Same result outside Chromium | Main flow passes in Safari and Firefox | Not run | Open |
+| FE-11 No graphics card | Dragging stays usable when the processor draws the scene | An edit does not render the reflections again; quality drops only on slow machines and returns on release | `e2e/shop.spec.ts` for the reflections; frame times in [quality](quality.md#without-a-graphics-card); drop and return by a script that read the canvas size | Done |
+| FE-12 Other browsers | Same result outside Chromium | Main flow passes in Safari and Firefox | Not run | Open |
 
 ## Backend
 

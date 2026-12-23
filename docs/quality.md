@@ -7,11 +7,11 @@
 | Unit | Sums after 4,000 random edits, overlaps, repairs, price, design code, history | `src/domain/domain.test.ts` |
 | Unit | Panel geometry, door movement, seamless wood grain | `src/features/scene/scene.test.ts` |
 | Integration | Orders, repeats, payment messages, rate limit, against a real PostgreSQL engine | `src/server/orders/service.test.ts` |
-| Browser | Design, drag, keyboard, share, order, repair, damaged link, no WebGL, downloads, at two screen sizes | `e2e/shop.spec.ts` |
+| Browser | Design, drag, keyboard, reflections not rendered twice, share, order, repair, damaged link, no WebGL, downloads, at two screen sizes | `e2e/shop.spec.ts` |
 
 The rules and the price get the most tests because a mistake there costs money or safety. The look of the scene has no automated test. It was checked by eye on screenshots, since comparing pixels breaks on every graphics driver.
 
-The integration tests use PGlite by default. PGlite handles one query at a time, so CI repeats them on a PostgreSQL server where two connections can really race. They also passed locally on PostgreSQL 19. The CI workflow itself has not run yet.
+The integration tests use PGlite by default. PGlite handles one query at a time, so CI repeats them on a PostgreSQL server where two connections can really race. They also passed locally on PostgreSQL 19.
 
 ## Performance
 
@@ -29,6 +29,25 @@ These are laboratory numbers from a local server. They say nothing about a real 
 **First load.** 181.9 kB of JavaScript (gzip), against a budget of 190 kB that CI enforces. Three.js, about 290 kB more, arrives after the page is usable. Keeping Zod out of the cart store saved about 17 kB.
 
 **Rules.** A design with 83 issues took 88 ms to check, which is felt while dragging. It takes 8 ms since repairs are worked out only when needed.
+
+### Without a graphics card
+
+The first CI run timed out while dragging. It has no graphics card, so its Chrome draws WebGL with the processor (SwiftShader). A visitor on a virtual desktop, or with a very weak graphics card, can meet the same slowness.
+
+Counting WebGL calls during a drag showed the cause. The reflections of the studio, about 66 draw calls into small textures, were rendered again on every frame, although nothing in them had changed. drei does this whenever its children are new objects. Halving the resolution or switching off shadows had made no real difference until this was fixed.
+
+Now the reflections are rendered once per theme. A machine that still proves slow draws at half sharpness with still shadows while something is dragged.
+
+| 20 pointer moves with an upright, SwiftShader | Before | After |
+| --- | --- | --- |
+| 1440 px, all cores | 3.3 to 3.9 s | 1.0 to 1.3 s |
+| 390 px, all cores | 2.9 to 3.4 s | 0.7 to 0.9 s |
+| 1440 px, four slow cores | 34 to 46 s | 6 to 11 s |
+| 390 px, four slow cores | 27 to 34 s | 8 to 10 s |
+
+The median frame at 1440 px went from about 200 ms to 26 to 43 ms on all cores, and from about 2 s to about 0.3 s on the slow ones. Measured on an Apple M4 Pro, four or five runs each, alternating the two builds while other work was running. `taskpolicy -b` held Chrome to the four efficiency cores, to come close to a CI machine. Chrome's own processor throttling was no use here, because it does not slow the process that draws. With the real graphics card a frame took 17 ms before and after, and quality never dropped.
+
+Dragging on the slow cores works but is still not smooth. In CI the browser tests run one at a time, and the phone is drawn at a pixel density of 1.
 
 ### GPU memory
 

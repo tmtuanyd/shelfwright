@@ -13,6 +13,7 @@ import { Openings } from "./Openings";
 import type { Overlay } from "./overlay";
 import { OverlayProjection } from "./OverlayProjection";
 import type { Progress } from "./pose";
+import { QualityControl, useQuality } from "./quality";
 import { Studio } from "./Studio";
 import { UnitModel } from "./UnitModel";
 import { MM } from "./units";
@@ -31,11 +32,12 @@ export type SceneProps = {
 } & Overlay;
 
 export default function Scene(props: SceneProps) {
+  const { dpr, isReduced, onSlow } = useQuality();
   return (
     <Canvas
       // Draw only when something changed. A still page costs no battery.
       frameloop="demand"
-      dpr={[1, 2]}
+      dpr={dpr}
       shadows={{ type: PCFShadowMap }}
       camera={{ fov: 26, near: 0.1, far: 40, position: [-1.5, 1.2, 5] }}
       gl={{ antialias: true, alpha: true, toneMapping: NeutralToneMapping }}
@@ -44,6 +46,7 @@ export default function Scene(props: SceneProps) {
       }}
     >
       <SceneContent {...props} />
+      <QualityControl isReduced={isReduced} onSlow={onSlow} />
     </Canvas>
   );
 }

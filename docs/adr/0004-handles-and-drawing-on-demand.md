@@ -18,8 +18,11 @@ Option 3. `Handles.tsx` renders sliders with labels, limits and arrow-key suppor
 
 The canvas uses `frameloop="demand"`. A frame is drawn after an edit, a camera move or a theme change, and while an animation is still running. Geometries are declared as elements, so React Three Fiber frees the old one when a size changes. Materials and textures are made together and disposed together.
 
+Some machines draw the scene with the processor, or with a very weak graphics card. `quality.tsx` times the frames, and once half of the last eight took over 50 ms it draws at half sharpness with still shadows while something is dragged. Everything is drawn in full again on release. Lowering quality for everyone was rejected: most visitors would lose sharpness and gain nothing.
+
 ## Costs
 
+- On such a machine the shadows of a dragged board catch up only on release.
 - Handles are always on top, even where a book would cover them.
 - Every new animation must ask for its own frames. Forgetting shows as a frozen picture.
 

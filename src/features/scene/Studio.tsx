@@ -1,5 +1,5 @@
 import { Environment, Lightformer } from "@react-three/drei";
-import { useEffect, useRef } from "react";
+import { memo, useEffect, useRef } from "react";
 import { BackSide, type DirectionalLight } from "three";
 import { GroundShade } from "./GroundShade";
 import type { Theme } from "@/ui/theme";
@@ -12,9 +12,9 @@ const LOOK = {
 type StudioProps = { theme: Theme; /** Outside size of the unit, in metres. */ width: number; height: number; depth: number };
 
 /**
- * A photo studio built from lights only: one key light for shadows, and soft boxes baked once
- * into an environment map for reflections. Floor and wall draw nothing but shadow, so the unit
- * stands on the page itself. No image files are downloaded.
+ * A photo studio built from lights only: one key light for shadows, and soft boxes baked into an
+ * environment map for reflections, once per theme. Floor and wall draw nothing but shadow, so the
+ * unit stands on the page itself. No image files are downloaded.
  */
 export function Studio({ theme, width, height, depth }: StudioProps) {
   const look = LOOK[theme];
@@ -22,16 +22,8 @@ export function Studio({ theme, width, height, depth }: StudioProps) {
   const wall = -depth / 2 - 0.02;
   return (
     <>
-      <Environment frames={1} resolution={128} environmentIntensity={look.environment}>
-        <Lightformer form="rect" intensity={2.4} position={[0, 6, 1]} rotation-x={Math.PI / 2} scale={[9, 7, 1]} />
-        <Lightformer form="rect" intensity={1.7} position={[-6, 2, 4]} rotation-y={Math.PI / 2.6} scale={[5, 5, 1]} />
-        <Lightformer form="rect" intensity={1} position={[6, 2, 4]} rotation-y={-Math.PI / 2.6} scale={[3, 5, 1]} color="#eef1ff" />
-        <Lightformer form="rect" intensity={0.7} position={[0, 1.5, 8]} rotation-y={Math.PI} scale={[12, 5, 1]} />
-        <mesh scale={20}>
-          <sphereGeometry args={[1, 16, 16]} />
-          <meshBasicMaterial color="#5c5a60" side={BackSide} />
-        </mesh>
-      </Environment>
+      {/* The key is needed: `Environment` does not notice a new intensity by itself. */}
+      <Reflections key={theme} intensity={look.environment} />
       <KeyLight colour={look.keyColour} intensity={look.key} height={height} reach={reach} />
       <GroundShade width={width} height={height} depth={depth} strength={look.halo} />
       <mesh rotation-x={-Math.PI / 2} position={[0, 0.0005, wall + 4]} receiveShadow>
@@ -45,6 +37,31 @@ export function Studio({ theme, width, height, depth }: StudioProps) {
     </>
   );
 }
+
+/**
+ * What the wood and steel reflect. `Environment` renders all of it again whenever its children are
+ * new objects, so they are created once here and not on every step of a drag.
+ */
+const softBoxes = (
+  <>
+    <Lightformer form="rect" intensity={2.4} position={[0, 6, 1]} rotation-x={Math.PI / 2} scale={[9, 7, 1]} />
+    <Lightformer form="rect" intensity={1.7} position={[-6, 2, 4]} rotation-y={Math.PI / 2.6} scale={[5, 5, 1]} />
+    <Lightformer form="rect" intensity={1} position={[6, 2, 4]} rotation-y={-Math.PI / 2.6} scale={[3, 5, 1]} color="#eef1ff" />
+    <Lightformer form="rect" intensity={0.7} position={[0, 1.5, 8]} rotation-y={Math.PI} scale={[12, 5, 1]} />
+    <mesh scale={20}>
+      <sphereGeometry args={[1, 16, 16]} />
+      <meshBasicMaterial color="#5c5a60" side={BackSide} />
+    </mesh>
+  </>
+);
+
+const Reflections = memo(function Reflections({ intensity }: { intensity: number }) {
+  return (
+    <Environment frames={1} resolution={128} environmentIntensity={intensity}>
+      {softBoxes}
+    </Environment>
+  );
+});
 
 function KeyLight({ colour, intensity, height, reach }: { colour: string; intensity: number; height: number; reach: number }) {
   const light = useRef<DirectionalLight>(null);
