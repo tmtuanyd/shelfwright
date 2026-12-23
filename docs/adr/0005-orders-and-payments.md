@@ -26,7 +26,7 @@ Without `DATABASE_URL` the same SQL and the same migrations run in PGlite, which
 
 ## Costs
 
-- The temporary database belongs to one process. On a host with several, an order can be unknown to the next request. The browser keeps a receipt to soften this, but a real shop needs `DATABASE_URL`.
+- The temporary database belongs to one process. On a host with several, an order can be unknown to the next request. The demo checkout then continues from a copy in the browser. A real shop needs `DATABASE_URL`.
 - Reading an unpaid Stripe order costs a call to Stripe.
 - A paid message with the wrong amount is logged and answered with success, so Stripe does not retry. Someone has to read that log.
 
