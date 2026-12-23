@@ -8,7 +8,7 @@ The work, cut into pieces that can be checked on their own. "Done" means every c
 | --- | --- | --- | --- | --- |
 | FE-1 Parametric model | One description for every view | Sizes add up after any edit; no two boards share space | 4,000 random edits in `domain.test.ts` | Done |
 | FE-2 Rules and repairs | Nothing unbuildable is ordered, and the customer knows why | Each limit has a reason; each repair clears its issue and adds no blocker | `domain.test.ts`, and the sagging shelf in `e2e/shop.spec.ts` | Done |
-| FE-3 Dragging boards | Change the unit by hand | Works by mouse, touch and arrow keys; stops at limits; one drag is one undo step; Escape cancels | Browser test of dragging and undo on desktop and phone sizes; keys and Escape by reading the code | Done, keyboard not automated |
+| FE-3 Dragging boards | Change the unit by hand | Works by mouse, touch and arrow keys; stops at limits; one drag is one undo step; Escape cancels | `e2e/shop.spec.ts` for mouse, keys, Escape and undo; touch by a scripted touch drag at 390 px | Done |
 | FE-4 Boards in 3D | Convincing wood without downloaded assets | Outside size exact; faces point outward; grain follows the board at real scale | `scene.test.ts`, screenshots | Done |
 | FE-5 GPU resources | A long session does not leak | Buffer, texture and program counts return to the start after many edits; no drawing while idle | Counted WebGL calls, see [quality](quality.md#gpu-memory) | Done |
 | FE-6 Fast first load | The page is usable before Three.js arrives | Three.js is not in the first load; first load under 190 kB gzip | `npm run check:bundle` in CI | Done |

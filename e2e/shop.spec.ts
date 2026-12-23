@@ -83,6 +83,28 @@ test("design, share and order a unit", async ({ page, context }) => {
   expect(problems).toEqual([]);
 });
 
+test("moves an upright by keyboard, and Escape drops a drag", async ({ page }) => {
+  await openDesigner(page);
+  const grip = page.getByRole("slider", { name: "Upright between columns 1 and 2" });
+  const start = Number(await grip.getAttribute("aria-valuenow"));
+  await grip.press("ArrowRight");
+  await expect(grip).toHaveAttribute("aria-valuenow", String(start + 10));
+  await grip.press("Alt+ArrowLeft");
+  await expect(grip).toHaveAttribute("aria-valuenow", String(start + 9));
+
+  const box = await grip.boundingBox();
+  if (!box) throw new Error("The grip is not on screen");
+  const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + 30, y, { steps: 5 });
+  await expect(grip).not.toHaveAttribute("aria-valuenow", String(start + 9));
+  await page.keyboard.press("Escape");
+  await expect(grip).toHaveAttribute("aria-valuenow", String(start + 9));
+  await page.mouse.up();
+  await expect(grip).toHaveAttribute("aria-valuenow", String(start + 9));
+});
+
 test("blocks a shelf that would sag and repairs it", async ({ page }) => {
   await openDesigner(page, "/d/1.1600.600.300.floor.mdf-chalk.1562-562O");
   await expect(page.getByText("Column 1 is too wide at 1562 mm")).toBeVisible();
