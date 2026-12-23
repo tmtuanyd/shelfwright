@@ -85,6 +85,6 @@ The rate limit trusts `x-real-ip`, which is safe behind a host that sets it, suc
 
 - Not tested in Safari or Firefox, or on a physical phone.
 - Not tested with a real Stripe account. A stand-in answered the API calls; signatures used Stripe's own library.
-- Not deployed yet. Migrations and the server were run on PostgreSQL on one machine.
+- The public demo runs on Vercel with a Neon database. Migrations are applied by hand with `npm run db:migrate`.
 - Without `DATABASE_URL`, a host that runs several processes gives each its own orders. The demo checkout then continues from the copy in the browser, but the order cannot be opened on another device.
 - React Three Fiber 9 logs a deprecation warning about `THREE.Clock`.

@@ -31,7 +31,7 @@ The work, cut into pieces that can be checked on their own. "Done" means every c
 | BE-6 API contract | One format for requests and errors | Every route checks input with a schema; errors carry a code, a message and a request id | Unit tests, requests with `curl`, `/api/openapi.json` | Done |
 | BE-7 Abuse and headers | Reasonable protection for a public demo | Orders limited per visitor; bodies limited; security headers set | `service.test.ts`, `curl`: the 11th order in a minute gets 429 | Done |
 | BE-8 Real Stripe account | Test payment from start to finish | A test card pays an order and the webhook marks it paid | Only with a stand-in for Stripe's API | Open |
-| BE-9 Hosting | Runs outside this machine | Main flow passes on the public address | Not deployed yet | Open |
+| BE-9 Hosting | Runs outside this machine | Main flow passes on the public address | All 16 browser tests passed on <https://shelfwright-omega.vercel.app>, 23 December 2026 | Done |
 
 ## Left out on purpose
 

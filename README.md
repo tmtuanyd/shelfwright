@@ -2,6 +2,8 @@
 
 Design made-to-measure shelving in 3D, see what it costs and why, and order it.
 
+**Live demo: <https://shelfwright-omega.vercel.app>**
+
 ![The designer: an oak bookcase in 3D, with rulers for its size and the live price](docs/designer.png)
 
 This is a personal project. The workshop, its price list and its payments are invented for the demonstration: no money moves and no shelving arrives.
